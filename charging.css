@@ -1,0 +1,55 @@
+.charging-shell { padding-top: 28px; padding-bottom: 50px; }
+.charging-heading { display: flex; align-items: center; gap: 12px; margin: 12px 0 18px; }
+.charging-heading-icon { display: grid; width: 44px; height: 44px; place-items: center; border-radius: 12px; background: #e4f5e9; color: #16834a; font-size: 24px; }
+.charging-heading span { color: #16834a; font-size: 10px; font-weight: 850; letter-spacing: 1px; }
+.charging-heading h1 { margin: 3px 0 0; color: #173e27; font-size: 26px; }
+.charging-stepper { display: grid; grid-template-columns: repeat(3,1fr); margin: 0 0 16px; padding: 0; list-style: none; }
+.charging-stepper li { display: flex; align-items: center; gap: 9px; min-height: 54px; border-bottom: 2px solid #dde7df; color: #7a887f; }
+.charging-stepper li > span { display: grid; width: 30px; height: 30px; place-items: center; border-radius: 50%; background: #edf2ee; font-size: 11px; font-weight: 800; }
+.charging-stepper li.active { border-color: #16834a; color: #1b5d34; }
+.charging-stepper li.active > span { background: #16834a; color: #fff; }
+.charging-stepper li > div { display: grid; }
+.charging-stepper strong { font-size: 12px; }
+.charging-stepper small { margin-top: 2px; font-size: 9px; }
+.charging-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); align-items: start; gap: 14px; }
+.charging-card { min-height: 420px; padding: 22px; }
+.charging-card h2 { margin: 0 0 5px; color: #173e27; font-size: 20px; }
+.charging-lead { margin: 0 0 16px; color: #748078; font-size: 12px; }
+.charging-card label { display: block; margin: 12px 0 6px; color: #405247; font-size: 11px; font-weight: 750; }
+.charging-card input { width: 100%; min-height: 43px; padding: 0 11px; border: 1px solid #dbe6de; border-radius: 8px; }
+.charging-card .button { width: 100%; min-height: 42px; margin-top: 10px; }
+.charging-camera-button { background: #edf7f0; color: #16834a; }
+.charging-divider { display: flex; align-items: center; gap: 8px; margin: 16px 0 3px; color: #8b978f; font-size: 9px; text-transform: uppercase; }
+.charging-divider::before,.charging-divider::after { height: 1px; flex: 1; background: #e5ece7; content: ""; }
+.qr-reader { margin-top: 12px; overflow: hidden; border: 1px solid #dde8e0; border-radius: 9px; }
+.charging-message { min-height: 18px; margin: 10px 0 0; color: #a63e36; font-size: 11px; line-height: 1.5; }
+.charging-message.success { color: #16834a; }
+.charging-success { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; color: #16834a; font-size: 11px; }
+.charging-success span { display: grid; width: 28px; height: 28px; place-items: center; border-radius: 50%; background: #16834a; color: #fff; }
+.charging-otp-label { margin-top: 24px; color: #738078; font-size: 10px; text-align: center; text-transform: uppercase; }
+.charging-otp { margin: 8px 0; padding: 15px 8px; border: 1px dashed #9cc7a8; border-radius: 10px; background: #f1faf4; color: #16834a; font-size: 32px; font-weight: 850; letter-spacing: 8px; text-align: center; }
+.charging-instruction { color: #607068; font-size: 11px; line-height: 1.55; text-align: center; }
+.charging-station-verify { margin-top: 14px; padding-top: 12px; border-top: 1px solid #edf2ee; }
+.charging-simulated { padding: 8px 9px; border-radius: 7px; background: #fff7e8; color: #80551c; font-size: 9px; font-weight: 800; }
+.charging-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin: 14px 0 4px; }
+.charging-facts div { padding: 9px; border-radius: 8px; background: #f6f9f7; }
+.charging-facts dt { color: #7b887f; font-size: 9px; }
+.charging-facts dd { margin: 4px 0 0; color: #294936; font-size: 11px; font-weight: 800; }
+.charging-stop { border: 1px solid #b84a43; background: #fff; color: #a63e36; }
+
+@media (max-width: 900px) {
+    .charging-grid { grid-template-columns: 1fr 1fr; }
+    .charging-card:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) {
+    .charging-shell { width: min(100% - 24px,1180px); }
+    .charging-heading h1 { font-size: 21px; }
+    .charging-stepper { gap: 4px; }
+    .charging-stepper li { min-height: 48px; gap: 5px; }
+    .charging-stepper li > span { width: 26px; height: 26px; }
+    .charging-stepper strong { font-size: 10px; }
+    .charging-stepper small { display: none; }
+    .charging-grid { grid-template-columns: 1fr; }
+    .charging-card,.charging-card:last-child { grid-column: auto; min-height: 0; }
+    .charging-facts { grid-template-columns: 1fr 1fr; }
+}

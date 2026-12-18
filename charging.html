@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Station &amp; Charge | EV Saathi</title>
+    <link rel="stylesheet" href="app.css">
+    <link rel="stylesheet" href="charging.css">
+</head>
+<body class="charging-page">
+    <header class="site-header">
+        <div class="nav-shell">
+            <a class="brand" href="index.html"><span class="brand-bolt">⚡</span><span class="brand-copy"><strong>EV Saathi</strong><small>Charge • Travel • Go Green</small></span></a>
+            <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="index.html">Home</a><a href="stations.html">Find Stations</a>
+                <a href="wallet.html">Wallet</a><a href="bookings.html">My Bookings</a>
+            </nav>
+            <div class="nav-actions" id="authActions"></div>
+        </div>
+    </header>
+
+    <main class="page-width charging-shell">
+        <a class="detail-back" href="bookings.html">← Back to My Bookings</a>
+        <div class="charging-heading">
+            <span class="charging-heading-icon">ϟ</span>
+            <div><span>PAID BOOKING VERIFICATION</span><h1>Start at the Charging Station</h1></div>
+        </div>
+        <ol class="charging-stepper" aria-label="Station verification steps">
+            <li class="active" id="chargingStep1"><span>1</span><div><strong>Verify Station</strong><small>QR or Station ID</small></div></li>
+            <li id="chargingStep2"><span>2</span><div><strong>Station OTP</strong><small>Enter on charger</small></div></li>
+            <li id="chargingStep3"><span>3</span><div><strong>Charging</strong><small>Simulated session</small></div></li>
+        </ol>
+
+        <div class="charging-grid">
+            <section class="panel charging-card" id="verifyPanel">
+                <h2>Verify your station</h2>
+                <p class="charging-lead">This booking must match a paid CONFIRMED booking.</p>
+                <label for="chargingBookingId">Booking ID</label>
+                <input id="chargingBookingId" type="number" min="1" inputmode="numeric" placeholder="Enter booking ID">
+                <button class="button charging-camera-button" id="startQrButton" type="button">▣ Scan Station QR</button>
+                <div id="qrReader" class="qr-reader" hidden></div>
+                <div class="charging-divider"><span>or enter manually</span></div>
+                <label for="chargingStationCode">Station ID</label>
+                <input id="chargingStationCode" type="text" maxlength="40" placeholder="EV-PUNE-001">
+                <button class="button charging-primary" id="verifyStationButton" type="button">Verify Station</button>
+                <p class="charging-message" id="chargingVerifyMessage" role="status"></p>
+            </section>
+
+            <section class="panel charging-card" id="otpPanel" hidden>
+                <div class="charging-success"><span>✓</span><strong>STATION VERIFIED</strong></div>
+                <h2 id="verifiedStationName">Station</h2>
+                <p class="charging-lead" id="verifiedStationCode">Station ID</p>
+                <div class="charging-otp-label">Your Charging OTP</div>
+                <div class="charging-otp" id="chargingOtp" aria-live="polite">------</div>
+                <p class="charging-instruction">Enter this OTP on the physical charging station display to authorize charging.</p>
+                <button class="button charging-primary" id="generateOtpButton" type="button">Generate Secure OTP</button>
+                <button class="button button-outline" id="resendOtpButton" type="button" hidden>Resend OTP</button>
+                <p class="charging-message" id="chargingOtpMessage" role="status"></p>
+                <div class="charging-station-verify" id="chargingStationVerify">
+                    <label for="stationOtpInput">Station keypad OTP (demo validation)</label>
+                    <input id="stationOtpInput" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="6-digit OTP">
+                    <button class="button" id="verifyOtpButton" type="button">Validate at Station</button>
+                </div>
+            </section>
+
+            <section class="panel charging-card" id="sessionPanel" hidden>
+                <div class="charging-success"><span>✓</span><strong>CHARGER AUTHORIZED</strong></div>
+                <h2>Charging Dashboard</h2>
+                <p class="charging-simulated">SIMULATED CHARGING SESSION — not connected to physical hardware</p>
+                <dl class="charging-facts">
+                    <div><dt>Session ID</dt><dd id="sessionId">—</dd></div>
+                    <div><dt>Station</dt><dd id="sessionStation">—</dd></div>
+                    <div><dt>Status</dt><dd id="sessionStatus">—</dd></div>
+                    <div><dt>Selected Units</dt><dd id="sessionSelectedUnits">—</dd></div>
+                    <div><dt>Units Consumed</dt><dd id="sessionConsumedUnits">—</dd></div>
+                    <div><dt>Remaining Units</dt><dd id="sessionRemainingUnits">—</dd></div>
+                    <div><dt>Charging Rate</dt><dd id="sessionRate">—</dd></div>
+                    <div><dt>Estimated Amount</dt><dd id="sessionAmount">—</dd></div>
+                </dl>
+                <button class="button charging-primary" id="startChargingButton" type="button">Start Charging</button>
+                <button class="button charging-stop" id="stopChargingButton" type="button" hidden>Stop Charging</button>
+                <p class="charging-message" id="chargingSessionMessage" role="status"></p>
+            </section>
+        </div>
+    </main>
+    <footer class="site-footer"><div class="page-width footer-inner"><strong>EV Saathi | Secure Charging Verification</strong></div></footer>
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+    <script src="api.js" defer></script>
+    <script src="app.js" defer></script>
+    <script src="charging.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find an EV Mechanic | EV Saathi</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="app.css">
+</head>
+<body class="mechanics-page">
+    <header class="site-header">
+        <div class="nav-shell">
+            <a class="brand" href="index.html">
+                <span class="brand-bolt" aria-hidden="true">⚡</span>
+                <span class="brand-copy"><strong>EV Saathi</strong><small>Power Your Journey</small></span>
+            </a>
+            <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="index.html"><span aria-hidden="true">⌂</span> Home</a>
+                <a href="stations.html"><span aria-hidden="true">⌖</span> Find Stations</a>
+                <a href="bookings.html"><span aria-hidden="true">▦</span> My Bookings</a>
+                <a class="active" href="mechanics.html"><span aria-hidden="true">⌁</span> Mechanics</a>
+                <a href="contact.html"><span aria-hidden="true">✉</span> Contact</a>
+            </nav>
+            <div class="nav-actions" id="authActions"></div>
+        </div>
+        <p class="sample-data-notice">Pune demo listings. Locations, services, and contact details are not verified or live.</p>
+    </header>
+    <main>
+        <section class="mechanics-hero">
+            <div class="page-width mechanics-hero-inner">
+                <div class="mechanics-hero-copy">
+                    <div class="eyebrow">EV help around you</div>
+                    <h1 id="mechanicsHeading">Find an <span>EV Mechanic</span> near you</h1>
+                    <p id="mechanicsIntro">Find local support for EV repairs, battery issues, and towing. Search by city or use your location.</p>
+                    <div class="mechanic-service-tags" aria-label="Available support types">
+                        <span><b aria-hidden="true">⌁</b> EV repairs</span>
+                        <span><b aria-hidden="true">▣</b> Battery support</span>
+                        <span><b aria-hidden="true">➜</b> Towing</span>
+                    </div>
+                    <div class="mechanics-hero-controls">
+                        <form class="mechanics-search" id="mechanicsSearchForm">
+                            <label class="sr-only" for="mechanicsCity">City or area</label>
+                            <span class="mechanics-search-icon" aria-hidden="true">⌖</span>
+                            <input id="mechanicsCity" type="search" placeholder="Enter a Pune area" aria-label="Search mechanic city">
+                            <button class="button" type="submit"><span aria-hidden="true">⌕</span> Search</button>
+                        </form>
+                        <button class="button button-outline mechanics-location-button" id="useLocationButton" type="button"><span aria-hidden="true">◎</span> Use my location</button>
+                    </div>
+                    <p class="booking-notice mechanics-notice" id="mechanicsNotice" role="status"></p>
+                </div>
+            </div>
+        </section>
+        <section class="page-width mechanics-layout" aria-label="Search nearby mechanics">
+            <div class="panel mechanics-panel">
+                <div class="mechanics-panel-heading">
+                    <div>
+                        <h2>Mechanics near you</h2>
+                        <p>Local EV support and contact details</p>
+                    </div>
+                    <span class="mechanics-count" id="mechanicsCount" aria-live="polite"></span>
+                </div>
+                <div class="mechanic-list" id="mechanicList" aria-live="polite"><p class="loading-message">Loading mechanics…</p></div>
+                <p class="error-message" id="mechanicsError" role="alert" hidden></p>
+            </div>
+            <div class="panel mechanics-map">
+                <div class="mechanics-map-heading">
+                    <div><h2>Map view</h2><p>Select a marker to see mechanic details.</p></div>
+                    <span aria-hidden="true">⌖</span>
+                </div>
+                <div id="mechanicsMap" class="leaflet-map" role="application" aria-label="Nearby mechanics map"></div>
+            </div>
+        </section>
+    </main>
+    <footer class="site-footer mechanics-footer">
+        <div class="page-width footer-inner">
+            <div class="station-footer-brand">
+                <span class="brand-bolt" aria-hidden="true">⚡</span>
+                <strong>EV Saathi</strong>
+                <span class="station-footer-divider" aria-hidden="true"></span>
+                <span>Made in Pune</span>
+            </div>
+            <p>© 2026 EV Saathi | All rights reserved.</p>
+        </div>
+    </footer>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="api.js" defer></script>
+    <script src="app.js" defer></script>
+    <script src="mechanics.js" defer></script>
+</body>
+</html>

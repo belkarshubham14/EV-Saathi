@@ -1,0 +1,44 @@
+.about-page { min-height: 100vh; display: flex; flex-direction: column; }
+.about-page main { flex: 1; }
+.about-hero { position: relative; overflow: hidden; background-color: #e6f4ec; background-image: linear-gradient(90deg, rgba(239,249,242,.98) 0%, rgba(239,249,242,.92) 42%, rgba(239,249,242,.4) 68%, rgba(239,249,242,.05) 100%), url("images/ev-charging-hero.jpeg"); background-size: 100% 100%, cover; background-position: center, center 57%; }
+.about-hero-inner { display: flex; min-height: 380px; align-items: center; padding-top: 32px; padding-bottom: 42px; }
+.about-hero-copy { max-width: 610px; }
+.about-eyebrow, .about-section-kicker { color: var(--green); font-size: 11px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; }
+.about-hero h1 { margin: 13px 0 12px; color: #172338; font-size: clamp(40px, 5vw, 60px); font-weight: 800; letter-spacing: -1.7px; line-height: 1.02; }
+.about-hero h1 span { color: var(--green); }
+.about-hero p { max-width: 480px; margin: 0 0 22px; color: #34493c; font-size: 15px; line-height: 1.7; }
+.about-hero .button { min-height: 45px; border-radius: 8px; }
+.about-story { display: grid; grid-template-columns: 74px minmax(0, 700px); justify-content: center; gap: 22px; padding-top: 66px; padding-bottom: 66px; }
+.about-story-mark { display: grid; width: 62px; height: 62px; place-items: center; color: white; background: var(--green); border-radius: 17px; box-shadow: 0 9px 22px rgba(22,131,74,.2); font-size: 28px; }
+.about-story h2, .about-values h2, .about-cta h2 { margin: 8px 0 10px; color: var(--dark-green); font-size: clamp(25px, 3.2vw, 34px); letter-spacing: -.5px; }
+.about-story p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.8; }
+.about-values { padding: 55px 0 64px; background: #edf6ef; }
+.about-value-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+.about-value-card { min-height: 185px; padding: 22px; background: white; border: 1px solid #e4eee6; border-radius: 15px; box-shadow: var(--shadow); transition: transform .18s, box-shadow .18s; }
+.about-value-card:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(18,61,42,.12); }
+.about-value-icon { display: grid; width: 43px; height: 43px; place-items: center; color: var(--green); background: var(--soft-green); border-radius: 13px; font-size: 21px; }
+.about-value-card h3 { margin: 16px 0 7px; color: var(--dark-green); font-size: 16px; }
+.about-value-card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.65; }
+.about-cta { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding-top: 46px; padding-bottom: 46px; }
+.about-cta h2 { margin-bottom: 0; }
+.about-cta .button { flex: 0 0 auto; color: var(--green); background: white; border-radius: 8px; }
+.about-cta .button:hover { color: white; background: var(--green); }
+
+@media (max-width: 700px) {
+    .about-hero { background-image: linear-gradient(180deg, rgba(239,249,242,.98) 0%, rgba(239,249,242,.92) 60%, rgba(239,249,242,.45) 100%), url("images/ev-charging-hero.jpeg"); background-position: center, 65% center; }
+    .about-hero-inner { min-height: 380px; align-items: flex-start; padding-top: 43px; }
+    .about-hero-copy { max-width: 500px; }
+    .about-hero h1 { font-size: clamp(38px, 9vw, 50px); }
+    .about-hero p { max-width: 430px; font-size: 14px; }
+    .about-story { grid-template-columns: 52px minmax(0, 1fr); gap: 14px; padding-top: 43px; padding-bottom: 43px; }
+    .about-story-mark { width: 48px; height: 48px; border-radius: 13px; font-size: 22px; }
+    .about-values { padding: 42px 0 48px; }
+    .about-value-grid { grid-template-columns: 1fr; gap: 11px; margin-top: 18px; }
+    .about-value-card { min-height: 0; padding: 18px; }
+    .about-value-card h3 { margin-top: 12px; }
+    .about-cta { align-items: flex-start; flex-direction: column; padding-top: 34px; padding-bottom: 36px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .about-value-card { transition: none; }
+}

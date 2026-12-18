@@ -1,0 +1,92 @@
+.wallet-content { padding-top: 28px; padding-bottom: 58px; }
+.wallet-hero .bookings-hero-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.wallet-hero-add { min-height: 46px; }
+.wallet-message { margin-bottom: 20px; padding: 13px 16px; border: 1px solid #a7d6b8; border-radius: 9px; background: #e8f7ed; color: #155e35; font-size: 14px; line-height: 1.5; }
+.wallet-message.error { border-color: #efb8b8; background: #fff0f0; color: #a4262c; }
+.wallet-login { max-width: 560px; margin: 28px auto; padding: 28px; text-align: center; }
+.wallet-login h2 { margin: 0 0 8px; color: var(--dark-green); }
+.wallet-login p { margin: 0 0 20px; color: var(--muted); line-height: 1.6; }
+.wallet-signup-link { margin-left: 14px; font-size: 14px; font-weight: 700; }
+.wallet-overview { display: grid; grid-template-columns: minmax(290px, 1.45fr) repeat(2, minmax(190px, 1fr)); gap: 17px; margin-bottom: 22px; }
+.wallet-balance-card { min-height: 188px; display: flex; flex-direction: column; justify-content: space-between; padding: 23px 26px; border-radius: 16px; background: linear-gradient(128deg, #11643a, #16834a 62%, #32a364); color: #fff; box-shadow: 0 12px 28px rgba(18, 91, 52, .2); }
+.wallet-balance-top, .wallet-card-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.wallet-card-label { color: rgba(255,255,255,.82); font-size: 13px; font-weight: 600; }
+.wallet-card-mark { display: grid; width: 36px; height: 36px; place-items: center; border: 1px solid rgba(255,255,255,.28); border-radius: 11px; background: rgba(255,255,255,.12); }
+.wallet-balance-card > strong { margin: 12px 0; font-size: clamp(32px, 4vw, 42px); letter-spacing: -.8px; }
+.wallet-card-bottom { color: rgba(255,255,255,.84); font-size: 13px; }
+.wallet-card-add { padding: 8px 11px; border: 1px solid rgba(255,255,255,.38); border-radius: 8px; background: rgba(255,255,255,.12); color: #fff; cursor: pointer; font-size: 12px; font-weight: 700; }
+.wallet-card-add:hover { background: rgba(255,255,255,.22); }
+.wallet-stat { display: flex; min-height: 188px; align-items: center; gap: 15px; padding: 22px; }
+.wallet-stat-icon { display: grid; flex: 0 0 45px; width: 45px; height: 45px; place-items: center; border-radius: 13px; font-size: 23px; font-weight: 700; }
+.added-icon { background: #e8f7ed; color: #16834a; }
+.spent-icon { background: #fff2e7; color: #d97719; }
+.wallet-stat p { margin: 0 0 9px; color: var(--muted); font-size: 13px; }
+.wallet-stat strong { color: var(--dark-green); font-size: clamp(21px, 2.4vw, 27px); }
+.wallet-main-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-bottom: 22px; }
+.wallet-action-panel { padding: 23px; }
+.wallet-section-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.wallet-section-heading h2, .wallet-transactions-heading h2 { margin: 4px 0 0; color: var(--dark-green); font-size: 21px; }
+.wallet-section-kicker { color: var(--green); font-size: 10px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
+.wallet-heading-icon { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 11px; background: #e8f7ed; color: var(--green); font-size: 21px; font-weight: 700; }
+.charge-heading-icon { background: #fff4e7; color: #d97719; }
+.wallet-muted { margin: 9px 0 17px; color: var(--muted); font-size: 13px; line-height: 1.6; }
+.wallet-action-panel form { display: grid; gap: 9px; }
+.wallet-action-panel form > label:not(.wallet-checkbox) { margin-top: 3px; color: #425348; font-size: 12px; font-weight: 700; }
+.wallet-action-panel input:not([type="checkbox"]), .wallet-action-panel select { width: 100%; min-height: 42px; padding: 0 12px; border: 1px solid #dfe8e1; border-radius: 7px; background: #fff; color: var(--ink); font-size: 14px; }
+.wallet-action-panel input:focus, .wallet-action-panel select:focus { outline: 2px solid rgba(22,131,74,.18); border-color: var(--green); }
+.wallet-amount-options { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 3px 0 5px; }
+.amount-option { min-height: 39px; border: 1px solid #cfe2d4; border-radius: 7px; background: #f7fbf8; color: #236942; cursor: pointer; font-size: 13px; font-weight: 700; transition: background .15s, color .15s, border-color .15s, transform .15s; }
+.amount-option:hover { transform: translateY(-1px); border-color: var(--green); }
+.amount-option.selected { border-color: var(--green); background: var(--green); color: #fff; }
+.wallet-checkbox { display: flex; align-items: center; gap: 8px; margin: 3px 0; color: #536258; font-size: 12px; }
+.wallet-checkbox input { accent-color: var(--green); }
+.demo-payment-note { display: grid; gap: 4px; padding: 11px 12px; border: 1px solid #ebdfb9; border-radius: 7px; background: #fffaf0; color: #76602b; font-size: 11px; line-height: 1.45; }
+.demo-payment-note strong { font-size: 12px; }
+.wallet-submit-button { width: 100%; min-height: 43px; margin-top: 4px; }
+.wallet-charge-steps { display: grid; gap: 10px; margin: 18px 0; padding: 0; list-style: none; }
+.wallet-charge-steps li { position: relative; padding-left: 22px; color: #536258; font-size: 12px; line-height: 1.5; }
+.wallet-charge-steps li::before { position: absolute; top: 2px; left: 0; display: grid; width: 15px; height: 15px; place-items: center; border-radius: 50%; background: #e8f7ed; color: var(--green); content: "✓"; font-size: 9px; font-weight: 900; }
+.wallet-plan-link { display: flex; align-items: center; justify-content: center; gap: 7px; text-decoration: none; }
+.wallet-plan-note { margin: 9px 0 0; color: var(--muted); font-size: 10px; line-height: 1.5; text-align: center; }
+.wallet-transactions-panel { overflow: hidden; }
+.wallet-transactions-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; padding: 21px 23px 18px; }
+.wallet-transactions-heading h2 { margin-top: 5px; }
+.wallet-transactions-heading p { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
+.wallet-filters { display: flex; align-items: center; gap: 8px; }
+.wallet-filters label { color: #536258; font-size: 11px; font-weight: 700; }
+.wallet-filters select { min-height: 36px; max-width: 150px; padding: 0 9px; border: 1px solid #dfe8e1; border-radius: 7px; background: #fff; color: var(--ink); font-size: 12px; }
+.wallet-transactions-table { min-width: 640px; }
+.wallet-transactions-table th, .wallet-transactions-table td { padding: 13px 16px; }
+.wallet-transactions-table td:nth-child(4) { font-weight: 700; color: var(--dark-green); }
+.wallet-status-badge { display: inline-flex; min-height: 24px; align-items: center; padding: 0 9px; border-radius: 20px; background: #e8f7ed; color: #176f3f; font-size: 10px; font-weight: 800; text-transform: capitalize; }
+.wallet-status-badge.failed { background: #fff0f0; color: #a4262c; }
+.wallet-empty-note { margin: 0; padding: 12px 20px; border-top: 1px solid #edf1ed; color: var(--muted); font-size: 11px; text-align: right; }
+
+@media (max-width: 900px) {
+    .wallet-overview { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .wallet-balance-card { grid-column: 1 / -1; }
+    .wallet-stat { min-height: 122px; }
+}
+
+@media (max-width: 700px) {
+    .wallet-hero .bookings-hero-inner { align-items: flex-start; }
+    .wallet-hero-add { min-height: 40px; padding: 0 10px; font-size: 12px; }
+    .wallet-main-grid { grid-template-columns: 1fr; }
+    .wallet-transactions-heading { align-items: flex-start; flex-direction: column; }
+    .wallet-filters { width: 100%; flex-wrap: wrap; }
+    .wallet-filters select { flex: 1 1 120px; max-width: none; }
+}
+
+@media (max-width: 480px) {
+    .wallet-content { width: min(100% - 24px, 1180px); padding-top: 18px; }
+    .wallet-overview { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .wallet-balance-card { min-height: 165px; grid-column: 1 / -1; padding: 19px; }
+    .wallet-stat { min-height: 111px; flex-direction: column; align-items: flex-start; gap: 9px; padding: 14px; }
+    .wallet-stat-icon { width: 34px; height: 34px; flex-basis: 34px; border-radius: 10px; font-size: 18px; }
+    .wallet-stat p { margin-bottom: 4px; font-size: 11px; }
+    .wallet-stat strong { font-size: 18px; }
+    .wallet-action-panel { padding: 17px; }
+    .wallet-amount-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .wallet-transactions-heading { padding: 18px 16px; }
+    .wallet-signup-link { display: inline-block; margin: 14px 0 0; }
+}

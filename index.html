@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#e6f4ec">
+    <meta name="description" content="Find nearby EV charging stations, book a charging slot, and keep your journey moving with EV Saathi.">
+    <title>EV Saathi | Charge • Travel • Go Green</title>
+    <link rel="stylesheet" href="app.css">
+</head>
+<body class="home-page">
+    <header class="site-header">
+        <div class="nav-shell">
+            <a class="brand" href="index.html">
+                <span class="brand-bolt" aria-hidden="true">⚡</span>
+                <span class="brand-copy"><strong>EV Saathi</strong><small>Charge • Travel • Go Green</small></span>
+            </a>
+            <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+            <nav class="main-nav" aria-label="Main navigation">
+                <a class="active" href="index.html"><span aria-hidden="true">⌂</span> Home</a>
+                <a href="stations.html"><span aria-hidden="true">⌖</span> Find Stations</a>
+                <a href="about.html"><span aria-hidden="true">◉</span> About</a>
+                <a href="wallet.html"><span aria-hidden="true">▤</span> Wallet</a>
+                <a href="bookings.html"><span aria-hidden="true">▦</span> My Bookings</a>
+                <a href="contact.html"><span aria-hidden="true">✉</span> Support</a>
+            </nav>
+            <div class="nav-actions" id="authActions"></div>
+        </div>
+    </header>
+
+    <main>
+        <section class="home-hero">
+            <img class="home-hero-art" src="images/ev-charging-hero.jpeg" alt="" aria-hidden="true">
+            <div class="page-width hero-inner">
+                <div class="hero-copy">
+                    <div class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span> Charge • Travel • Go Green</div>
+                    <h1>Power Your Journey<br><span>With EV Saathi</span></h1>
+                    <p>Find Nearby Charging Stations, Book Your Slot and Travel Worry-Free!</p>
+                    <form class="hero-search" id="homeSearchForm">
+                        <label class="hero-search-location" for="homeCity" aria-hidden="true">⌖</label>
+                        <input id="homeCity" type="search" placeholder="Enter a city or area, e.g. Pune" aria-label="Search city or area">
+                        <button class="button" type="submit"><span aria-hidden="true">⌕</span> Find Charging Stations</button>
+                    </form>
+                    <div class="hero-benefits" aria-label="EV Saathi benefits">
+                        <span><b aria-hidden="true">↗</b> Go Green</span>
+                        <span><b aria-hidden="true">ϟ</b> Save Energy</span>
+                        <span><b aria-hidden="true">◎</b> Protect Environment</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-wave" aria-hidden="true"></div>
+        </section>
+
+        <section class="section page-width home-features">
+            <div class="eyebrow section-kicker">Made for electric journeys <span aria-hidden="true"></span></div>
+            <h2 class="section-heading">A little more ease <span>in every drive</span></h2>
+            <p class="section-intro">Everything you need to get charged and get going.</p>
+            <div class="feature-grid">
+                <a class="feature-card" href="stations.html?city=Pune">
+                    <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="9" r="2.4"/></svg></span>
+                    <span class="feature-arrow" aria-hidden="true">↗</span>
+                    <h3>Find nearby</h3><p>Explore charging stations around Pune and find a connector that suits your trip.</p>
+                    <span class="feature-landscape feature-landscape-one" aria-hidden="true"></span>
+                </a>
+                <a class="feature-card" href="charge.html">
+                    <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m-11 4h2m3 0h2m-7 3h2"/></svg></span>
+                    <span class="feature-arrow" aria-hidden="true">↗</span>
+                    <h3>Plan a charge</h3><p>Choose kWh or a rupee limit, then find a nearby station and check the estimate.</p>
+                    <span class="feature-landscape feature-landscape-two" aria-hidden="true"></span>
+                </a>
+                <a class="feature-card" href="stations.html">
+                    <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/><path d="m13 7 4 1-2 3 3 1-5 5 1-4-3-1z"/></svg></span>
+                    <span class="feature-arrow" aria-hidden="true">↗</span>
+                    <h3>Plan your trip</h3><p>See station locations on the map and open directions for your journey.</p>
+                    <span class="feature-landscape feature-landscape-three" aria-hidden="true"></span>
+                </a>
+            </div>
+        </section>
+
+        <section class="section page-width" aria-labelledby="mechanicTitle">
+            <div class="mechanic-callout">
+                <div>
+                    <div class="eyebrow">Here when you need us</div>
+                    <h2 id="mechanicTitle">EV broke down? Find a mechanic nearby</h2>
+                    <p>Browse local EV support for repairs, battery issues, and towing.</p>
+                    <a class="button" href="mechanics.html">Find Nearby Mechanics</a>
+                    <a class="button button-outline emergency-cta" href="mechanics.html?emergency=1">Emergency</a>
+                </div>
+                <div>
+                    <div class="mechanic-list" id="homeMechanics"><p class="loading-message">Loading Pune mechanics…</p></div>
+                    <p class="error-message" id="mechanicsError" hidden></p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section page-width">
+            <div class="eyebrow">Ready when you are</div>
+            <h2 class="section-heading">Popular Charging Stations</h2>
+            <p class="section-intro">Current station information from the EV Saathi network in Pune.</p>
+            <div class="station-grid" id="popularStations"><p class="loading-message">Loading stations…</p></div>
+            <p class="error-message" id="stationsError" hidden></p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="page-width footer-inner">
+            <div class="home-footer-brand">
+                <strong>EV Saathi</strong>
+                <span>Charge • Travel • Go Green</span>
+            </div>
+            <nav class="home-footer-links" aria-label="More EV Saathi links">
+                <a href="mechanics.html">Mechanics</a>
+                <a href="station-portal.html">Station partners</a>
+                <a href="about.html">About EV Saathi</a>
+            </nav>
+            <p>© 2026 EV Saathi. Charge smarter, travel further.</p>
+        </div>
+    </footer>
+
+    <script src="api.js" defer></script>
+    <script src="app.js" defer></script>
+</body>
+</html>

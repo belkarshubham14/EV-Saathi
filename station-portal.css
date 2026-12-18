@@ -1,0 +1,38 @@
+.station-portal-page { min-height: 100vh; display: flex; flex-direction: column; }
+.station-portal-page main { flex: 1; padding-bottom: 48px; }
+.portal-header-actions { display: flex; align-items: center; gap: 10px; }
+.portal-header-actions .button { min-height: 40px; }
+.station-portal-content { padding-top: 24px; }
+.portal-access-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
+.portal-form-panel { padding: 22px; }
+.portal-form-panel h2, .portal-form-panel h3, .station-bookings-heading h3 { margin: 0 0 6px; color: var(--dark-green); }
+.portal-form-panel > p, .station-bookings-heading p { margin: 0 0 16px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.portal-form { display: grid; gap: 8px; }
+.portal-form label { margin-top: 5px; color: var(--ink); font-size: 13px; font-weight: 700; }
+.portal-form input, .portal-form select { width: 100%; min-height: 42px; padding: 9px 11px; color: var(--ink); background: white; border: 1px solid var(--line); border-radius: 8px; }
+.portal-form input:focus, .portal-form select:focus { border-color: var(--green); outline: 3px solid rgba(22,131,74,.12); }
+.portal-form .button { min-height: 43px; margin-top: 8px; }
+.portal-form-message { margin: 13px 0 0 !important; padding: 10px 12px; color: var(--text-green) !important; background: var(--soft-green); border-radius: 8px; }
+.portal-form-message.error, .portal-message.error { color: #842029 !important; background: #f8d7da; border: 1px solid #f1aeb5; }
+.portal-message { margin-bottom: 16px; padding: 12px 15px; color: var(--text-green); background: var(--soft-green); border-radius: 9px; font-size: 13px; }
+.station-dashboard-heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 16px; }
+.station-dashboard-heading h2 { margin: 0 0 5px; color: var(--dark-green); font-size: 23px; }
+.station-dashboard-heading p { margin: 0; color: var(--muted); font-size: 13px; }
+.station-dashboard-grid { display: grid; grid-template-columns: minmax(270px, .75fr) minmax(0, 1.5fr); gap: 18px; align-items: start; }
+.station-bookings-panel { min-width: 0; padding: 22px; }
+.station-bookings-heading { display: flex; justify-content: space-between; gap: 12px; }
+.station-bookings-heading h3 { margin-top: 0; }
+.station-bookings-heading p { margin-bottom: 12px; }
+.station-bookings-table td { white-space: normal; }
+.station-portal-page .status-badge { display: inline-flex; align-items: center; padding: 5px 9px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+@media (max-width: 850px) {
+    .portal-access-grid, .station-dashboard-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+    .portal-header-actions { gap: 6px; }
+    .portal-header-actions .button { min-height: 36px; padding: 0 10px; font-size: 12px; }
+    .portal-form-panel, .station-bookings-panel { padding: 16px; }
+    .station-dashboard-heading { align-items: flex-start; }
+    .station-dashboard-heading h2 { font-size: 20px; }
+    .station-dashboard-heading .button { min-height: 36px; padding: 0 10px; font-size: 12px; white-space: nowrap; }
+}

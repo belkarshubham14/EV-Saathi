@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings | EV Saathi</title>
+    <link rel="stylesheet" href="app.css">
+</head>
+<body class="bookings-page">
+    <header class="site-header">
+        <div class="nav-shell">
+            <a class="brand" href="index.html">
+                <span class="brand-bolt" aria-hidden="true">⚡</span>
+                <span class="brand-copy"><strong>EV Saathi</strong><small>Power Your Journey</small></span>
+            </a>
+            <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="index.html"><span aria-hidden="true">⌂</span> Home</a>
+                <a href="stations.html"><span aria-hidden="true">⌖</span> Find Stations</a>
+                <a class="active" href="bookings.html"><span aria-hidden="true">▦</span> My Bookings</a>
+                <a href="mechanics.html"><span aria-hidden="true">⌁</span> Mechanics</a>
+                <a href="contact.html"><span aria-hidden="true">✉</span> Contact</a>
+            </nav>
+            <div class="nav-actions" id="authActions"></div>
+        </div>
+    </header>
+    <main>
+        <section class="bookings-hero">
+            <div class="page-width bookings-hero-inner">
+                <div>
+                    <div class="eyebrow">Your EV Saathi account</div>
+                    <h1>My Bookings</h1>
+                    <p>Keep track of your charging reservations and cancel an upcoming slot if plans change.</p>
+                </div>
+            </div>
+        </section>
+        <section class="page-width bookings-section" aria-label="Your charging bookings">
+            <div class="panel bookings-panel">
+                <div class="bookings-panel-heading">
+                    <div class="bookings-heading-copy" id="bookingsHeading">
+                        <h2>Your bookings</h2>
+                        <p>Your charging appointments and their current status.</p>
+                    </div>
+                    <span class="bookings-count" id="bookingCount" aria-live="polite">—</span>
+                </div>
+                <div id="bookingPageMessage" class="bookings-login-prompt" hidden></div>
+                <div class="table-wrap" id="bookingTableWrap">
+                    <table class="booking-table">
+                        <thead><tr>
+                            <th><span aria-hidden="true">#</span> Booking ID</th>
+                            <th><span aria-hidden="true">⌖</span> Station</th>
+                            <th><span aria-hidden="true">▦</span> City</th>
+                            <th><span aria-hidden="true">▣</span> Date</th>
+                            <th><span aria-hidden="true">◷</span> Slot</th>
+                            <th><span aria-hidden="true">▰</span> Vehicle</th>
+                            <th><span aria-hidden="true">ϟ</span> Units</th>
+                            <th><span aria-hidden="true">₹</span> Amount</th>
+                            <th><span aria-hidden="true">₹</span> Payment</th>
+                            <th><span aria-hidden="true">▥</span> Booking</th>
+                            <th><span aria-hidden="true">⚙</span> Action</th>
+                        </tr></thead>
+                        <tbody id="bookingRows"><tr><td colspan="11">Loading bookings…</td></tr></tbody>
+                    </table>
+                </div>
+                <div class="bookings-panel-actions">
+                    <a class="button" href="stations.html"><span aria-hidden="true">▦</span> Book a new slot <span aria-hidden="true">→</span></a>
+                    <button class="button button-outline" id="bookingsLocationButton" type="button"><span aria-hidden="true">◎</span> Use my location</button>
+                </div>
+                <p class="booking-location-notice" id="bookingsLocationNotice" role="status"></p>
+            </div>
+            <p class="error-message" id="bookingsError" hidden></p>
+        </section>
+    </main>
+    <footer class="site-footer bookings-footer">
+        <div class="page-width footer-inner">
+            <div class="station-footer-brand">
+                <span class="brand-bolt" aria-hidden="true">⚡</span>
+                <strong>EV Saathi</strong>
+                <span class="station-footer-divider" aria-hidden="true"></span>
+                <span>Made in Pune</span>
+            </div>
+            <p>© 2026 EV Saathi | All rights reserved.</p>
+        </div>
+    </footer>
+    <script src="api.js" defer></script>
+    <script src="app.js" defer></script>
+    <script src="bookings.js" defer></script>
+</body>
+</html>

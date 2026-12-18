@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log In | EV Saathi</title>
+    <link rel="stylesheet" href="app.css">
+</head>
+<body>
+    <main class="auth-layout">
+        <section class="auth-side">
+            <a class="brand" href="index.html">
+                <span class="brand-bolt" aria-hidden="true">⚡</span>
+                <span class="auth-brand-copy"><strong>EV Saathi</strong><small>Move Green, Live Clean</small></span>
+            </a>
+            <div class="auth-kicker">Your electric journey starts here</div>
+            <h1>Charge smarter,<br><span>travel further.</span></h1>
+            <p>Find your next charging stop, book a slot, and keep moving with confidence.</p>
+            <div class="auth-benefits" aria-label="EV Saathi benefits">
+                <div><span class="auth-benefit-icon" aria-hidden="true">⌖</span><span>Find Chargers</span></div>
+                <div><span class="auth-benefit-icon" aria-hidden="true">▦</span><span>Book a Slot</span></div>
+                <div><span class="auth-benefit-icon" aria-hidden="true">✓</span><span>Drive Confidently</span></div>
+            </div>
+        </section>
+        <section class="auth-form-side">
+            <form class="auth-form-card" id="loginForm">
+                <div class="auth-card-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.5-3.5 3.2-5.5 7-5.5s6.5 2 7 5.5"/></svg>
+                </div>
+                <h2>Welcome back</h2>
+                <p class="form-intro">Log in to manage your charging bookings.</p>
+                <div class="form-field">
+                    <label for="email">Email address</label>
+                    <div class="auth-input-wrap">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+                        <input id="email" name="email" type="email" autocomplete="email" placeholder="Enter your email" required>
+                    </div>
+                </div>
+                <div class="form-field">
+                    <label for="password">Password</label>
+                    <div class="auth-input-wrap">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>
+                        <input id="password" name="password" type="password" autocomplete="current-password" minlength="8" placeholder="Enter your password" required>
+                    </div>
+                </div>
+                <button class="button" id="loginButton" type="submit">Login</button>
+                <p class="form-message" id="authMessage" role="status"></p>
+                <p class="form-foot">New to EV Saathi? <a href="signup.html">Create an account</a></p>
+            </form>
+        </section>
+    </main>
+    <script src="api.js" defer></script>
+    <script src="auth.js" defer></script>
+</body>
+</html>

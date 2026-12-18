@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | EV Saathi</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="app.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-page">
+    <aside class="admin-sidebar" id="adminSidebar">
+        <a class="admin-brand" href="index.html">
+            <span class="admin-brand-icon">⚡</span>
+            <span><strong>EV Saathi</strong><small>Admin Panel</small></span>
+        </a>
+        <nav class="admin-nav" aria-label="Admin navigation">
+            <button class="active" type="button" data-admin-section="dashboard"><span>⌂</span> Dashboard</button>
+            <button type="button" data-admin-section="users"><span>♟</span> Users</button>
+            <button type="button" data-admin-section="stations"><span>▣</span> Charging Stations</button>
+            <button type="button" data-admin-section="bookings"><span>▦</span> Bookings</button>
+            <button type="button" data-admin-section="wallet"><span>▤</span> Wallet &amp; Payments</button>
+            <button type="button" data-admin-section="sessions"><span>ϟ</span> Charging Sessions</button>
+            <button type="button" data-admin-section="otp"><span>▦</span> QR &amp; OTP Verification</button>
+            <button type="button" data-admin-section="support"><span>◉</span> Support &amp; Complaints</button>
+            <button type="button" data-admin-section="notifications"><span>♢</span> Notifications</button>
+            <button type="button" data-admin-section="logs"><span>▥</span> Admin Activity Logs</button>
+            <button type="button" data-admin-section="settings"><span>⚙</span> Settings</button>
+        </nav>
+        <button class="admin-logout" id="adminLogoutButton" type="button" hidden>↪ &nbsp; Logout</button>
+        <div class="admin-sidebar-footer"><strong>Go Green</strong><span>With EV Saathi</span><b>⚡</b></div>
+    </aside>
+    <main class="admin-main">
+        <header class="admin-topbar">
+            <button class="admin-menu" id="adminMenuButton" type="button" aria-label="Toggle admin menu">☰</button>
+            <div><strong>Welcome, Admin <span>👋</span></strong><small>Manage your EV charging platform</small></div>
+            <div class="admin-top-actions">
+                <span class="admin-role">♢ Super Admin</span>
+                <button type="button" class="admin-bell" aria-label="Notifications">♢<b id="adminNotificationCount" hidden>0</b></button>
+                <span class="admin-avatar">A</span>
+            </div>
+        </header>
+        <div class="admin-content">
+            <div class="admin-message" id="adminMessage" role="status" hidden></div>
+            <section class="admin-login-panel" id="adminLoginPanel">
+                <div class="admin-login-heading"><span>⚡</span><div><strong>EV Saathi Admin</strong><p>Sign in to manage the platform</p></div></div>
+                <form id="adminLoginForm">
+                    <label for="adminEmail">Admin email</label>
+                    <input id="adminEmail" name="email" type="email" autocomplete="username" required>
+                    <label for="adminPassword">Password</label>
+                    <input id="adminPassword" name="password" type="password" autocomplete="current-password" required>
+                    <button class="button" id="adminLoginButton" type="submit">Sign in</button>
+                </form>
+            </section>
+            <div id="adminDashboard" hidden>
+                <section class="admin-hero">
+                    <div><span class="admin-hero-bolt">ϟ</span><div><strong>EV Saathi</strong><p>Smart Charging. Greener Tomorrow.</p></div></div>
+                </section>
+                <section class="admin-stats" aria-label="Platform totals">
+                    <article><span class="admin-stat-icon users">♟</span><div><small>Total Users</small><strong id="adminCustomerCount">0</strong></div></article>
+                    <article><span class="admin-stat-icon stations">▣</span><div><small>Total Stations</small><strong id="adminStationCount">0</strong></div></article>
+                    <article><span class="admin-stat-icon active">✓</span><div><small>Active Stations</small><strong id="adminActiveStationCount">0</strong></div></article>
+                    <article><span class="admin-stat-icon inactive">Ⅱ</span><div><small>Inactive Stations</small><strong id="adminInactiveStationCount">0</strong></div></article>
+                    <article><span class="admin-stat-icon bookings">▦</span><div><small>Total Bookings</small><strong id="adminBookingCount">0</strong></div></article>
+                </section>
+                <section class="admin-grid admin-grid-primary">
+                    <article class="admin-card">
+                        <div class="admin-card-heading"><h2>Bookings Overview</h2><div class="admin-period"><button class="active" type="button">7 Days</button><button type="button">30 Days</button><button type="button">6 Months</button></div></div>
+                        <div class="admin-chart" id="adminBookingChart" aria-label="Booking overview chart"></div>
+                    </article>
+                    <article class="admin-card">
+                        <div class="admin-card-heading"><h2>Station Distribution</h2></div>
+                        <div class="admin-donut-layout"><div class="admin-donut" id="adminStationDonut"><div><strong id="adminDonutTotal">0</strong><span>Stations</span></div></div><div class="admin-donut-legend"><p><i class="active"></i>Active <strong id="adminLegendActive">0</strong></p><p><i class="inactive"></i>Inactive <strong id="adminLegendInactive">0</strong></p><p><i class="maintenance"></i>Maintenance <strong>0</strong></p></div></div>
+                    </article>
+                    <article class="admin-card admin-map-card">
+                        <div class="admin-card-heading"><h2>Live Map</h2><button type="button" id="adminMapViewAll">View All →</button></div>
+                        <div id="adminMap" class="admin-map"></div>
+                    </article>
+                </section>
+                <section class="admin-grid admin-grid-secondary">
+                    <article class="admin-card">
+                        <div class="admin-card-heading"><h2>Recent Bookings</h2><button type="button" id="adminViewBookings">View All →</button></div>
+                        <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Booking ID</th><th>User</th><th>Station</th><th>Amount</th><th>Status</th></tr></thead><tbody id="adminBookingRows"></tbody></table></div>
+                    </article>
+                    <article class="admin-card">
+                        <div class="admin-card-heading"><h2>Wallet &amp; Revenue</h2><button type="button" id="adminViewWallet">View Details →</button></div>
+                        <div class="admin-revenue"><div><span>▤</span><small>Total Deposits</small><strong id="adminTotalDeposits">₹0</strong></div><div><span>▭</span><small>Total Payments</small><strong id="adminTotalPayments">₹0</strong></div></div>
+                        <div class="admin-revenue-bars" id="adminRevenueBars"></div>
+                    </article>
+                    <article class="admin-card">
+                        <div class="admin-card-heading"><h2>Station Partner Requests</h2></div>
+                        <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Applicant</th><th>Station</th><th>Action</th></tr></thead><tbody id="adminStationApplicationRows"></tbody></table></div>
+                    </article>
+                </section>
+                <section class="admin-card admin-users-card" id="adminUsersSection">
+                    <div class="admin-card-heading"><h2>Users &amp; Account Summary</h2></div>
+                    <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Total</th><th>Confirmed</th></tr></thead><tbody id="adminCustomerRows"></tbody></table></div>
+                </section>
+            </div>
+        </section>
+    </main>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="api.js" defer></script>
+    <script src="admin.js" defer></script>
+</body>
+</html>

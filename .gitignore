@@ -1,0 +1,22 @@
+# Java / Maven
+evagent/target/
+evagent/app.log
+*.log
+evagent/src/main/resources/application.properties
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+
+# OS files
+.DS_Store
+Thumbs.db
+evagent/src/main/resources/application-mysql.properties

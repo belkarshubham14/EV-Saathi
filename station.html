@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Station Details | EV Saathi</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="app.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="nav-shell">
+            <a class="brand" href="index.html"><span class="brand-bolt" aria-hidden="true">⚡</span> EV Saathi</a>
+            <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="index.html">Home</a><a href="stations.html">Find Stations</a>
+                <a href="bookings.html">My Bookings</a><a href="mechanics.html">Mechanics</a><a href="contact.html">Contact</a>
+            </nav>
+            <div class="nav-actions" id="authActions"></div>
+        </div>
+    </header>
+    <main class="page-width">
+        <div class="detail-back"><a href="stations.html">← Back to stations</a></div>
+        <div class="station-detail-layout">
+            <section class="panel station-info-panel">
+                <span class="charger-badge" id="stationType">Loading…</span>
+                <h1 id="stationName">Station details</h1>
+                <p class="address" id="stationAddress">Loading station information…</p>
+                <div class="station-facts">
+                    <div class="fact"><span>Price per kWh</span><strong id="stationPrice">—</strong></div>
+                    <div class="fact"><span>Opening hours</span><strong id="stationHours">—</strong></div>
+                    <div class="fact"><span>Available chargers</span><strong id="stationAvailability">—</strong></div>
+                    <div class="fact"><span>Waiting time</span><strong id="stationWaiting">—</strong></div>
+                </div>
+                <div id="stationMiniMap" class="mini-map" role="application" aria-label="Charging station location"></div>
+                <p class="form-message" id="stationLoadError" role="alert"></p>
+            </section>
+            <section class="panel booking-panel">
+                <h2>Pay, then confirm</h2>
+                <p>Select charging units, date, time, and vehicle. Wallet payment is required.</p>
+                <label for="chargingUnits">Charging units (kWh)</label>
+                <select id="chargingUnits">
+                    <option value="5">5 kWh</option>
+                    <option value="10" selected>10 kWh</option>
+                    <option value="15">15 kWh</option>
+                    <option value="20">20 kWh</option>
+                </select>
+                <label for="customChargingUnits">Or custom units (kWh)</label>
+                <input id="customChargingUnits" type="number" min="0.1" max="1000" step="0.1" placeholder="e.g. 7.5">
+                <div class="wallet-payment-summary">
+                    <div><span>Available Wallet Balance</span><strong id="stationWalletBalance">Sign in to view</strong></div>
+                    <div><span>Selected Charging Amount</span><strong id="stationSelectedAmount">—</strong></div>
+                    <div><span>Remaining Balance</span><strong id="stationRemainingBalance">—</strong></div>
+                </div>
+                <label for="bookingDate">Date</label>
+                <input id="bookingDate" type="date">
+                <label>Available time slots</label>
+                <div class="slot-grid" id="slotGrid" role="group" aria-label="Available time slots"></div>
+                <label for="vehicleModel">Vehicle model</label>
+                <input id="vehicleModel" type="text" placeholder="e.g. Tata Nexon EV" maxlength="80">
+                <div class="login-required" id="loginRequired" hidden>You need to <a id="loginLink" href="login.html">log in</a> before booking.</div>
+                <button class="button" id="bookSlotButton" type="button">Pay from Wallet</button>
+                <a class="button button-outline" id="stationAddMoneyButton" href="wallet.html" hidden>Add Money to Wallet</a>
+                <p class="booking-notice" id="bookingNotice" role="status"></p>
+            </section>
+        </div>
+    </main>
+    <footer class="site-footer"><div class="page-width footer-inner"><strong>EV Saathi | Made in Pune</strong><p>© 2026 EV Saathi</p></div></footer>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="api.js" defer></script>
+    <script src="app.js" defer></script>
+    <script src="station.js" defer></script>
+</body>
+</html>

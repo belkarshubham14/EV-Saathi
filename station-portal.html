@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Station Partner Portal | EV Saathi</title>
+    <link rel="stylesheet" href="app.css">
+    <link rel="stylesheet" href="station-portal.css">
+</head>
+<body class="station-portal-page">
+    <header class="site-header">
+        <div class="nav-shell">
+            <a class="brand" href="index.html">
+                <span class="brand-bolt" aria-hidden="true">⚡</span>
+                <span class="brand-copy"><strong>EV Saathi</strong><small>Station partner portal</small></span>
+            </a>
+            <div class="portal-header-actions">
+                <a class="button button-outline" href="index.html">Back to website</a>
+                <button class="button" id="stationLogoutButton" type="button" hidden>Log out</button>
+            </div>
+        </div>
+    </header>
+    <main>
+        <section class="bookings-hero">
+            <div class="page-width bookings-hero-inner">
+                <div>
+                    <div class="eyebrow">EV Saathi station partners</div>
+                    <h1>Manage your charging station</h1>
+                    <p>Review bookings for your station and keep its public information up to date.</p>
+                </div>
+            </div>
+        </section>
+        <section class="page-width station-portal-content">
+            <div class="portal-message" id="stationPortalMessage" role="status" hidden></div>
+            <div class="portal-access-grid" id="stationAccess">
+                <section class="panel portal-form-panel">
+                    <h2>Station owner login</h2>
+                    <p>Approved station owners can view customer bookings and edit their listing.</p>
+                    <form id="stationLoginForm" class="portal-form">
+                        <label for="stationLoginEmail">Email</label>
+                        <input id="stationLoginEmail" name="email" type="email" autocomplete="username" required>
+                        <label for="stationLoginPassword">Password</label>
+                        <input id="stationLoginPassword" name="password" type="password" autocomplete="current-password" required>
+                        <button class="button" id="stationLoginButton" type="submit">Log in</button>
+                    </form>
+                    <p class="portal-form-message" id="stationLoginMessage" role="status" hidden></p>
+                </section>
+                <section class="panel portal-form-panel">
+                    <h2>Request station access</h2>
+                    <p>Choose your station. The admin must approve your request before data is shared.</p>
+                    <form id="stationSignupForm" class="portal-form">
+                        <label for="stationOwnerName">Owner name</label>
+                        <input id="stationOwnerName" name="name" type="text" autocomplete="name" required>
+                        <label for="stationOwnerEmail">Email</label>
+                        <input id="stationOwnerEmail" name="email" type="email" autocomplete="email" required>
+                        <label for="stationOwnerPhone">Phone</label>
+                        <input id="stationOwnerPhone" name="phone" type="tel" autocomplete="tel" required>
+                        <label for="stationOwnerPassword">Password (at least 8 characters)</label>
+                        <input id="stationOwnerPassword" name="password" type="password" minlength="8" maxlength="72" autocomplete="new-password" required>
+                        <label for="stationOwnerStation">Charging station</label>
+                        <select id="stationOwnerStation" name="stationId" required>
+                            <option value="">Loading Pune stations…</option>
+                        </select>
+                        <button class="button" id="stationSignupButton" type="submit">Send approval request</button>
+                    </form>
+                    <p class="portal-form-message" id="stationSignupMessage" role="status" hidden></p>
+                </section>
+            </div>
+            <section id="stationOwnerDashboard" hidden>
+                <div class="station-dashboard-heading">
+                    <div>
+                        <h2 id="managedStationName">Your station</h2>
+                        <p id="managedStationCity"></p>
+                    </div>
+                    <button class="button button-outline" id="refreshStationBookings" type="button">Refresh bookings</button>
+                </div>
+                <div class="station-dashboard-grid">
+                    <section class="panel portal-form-panel">
+                        <h3>Station information</h3>
+                        <p>These details are shown in the public Find Stations listing.</p>
+                        <form id="stationDetailsForm" class="portal-form">
+                            <label for="managedStationNameInput">Station name</label>
+                            <input id="managedStationNameInput" name="name" type="text" required>
+                            <label for="managedStationAddress">Address</label>
+                            <input id="managedStationAddress" name="address" type="text" required>
+                            <label for="managedStationPhone">Contact phone</label>
+                            <input id="managedStationPhone" name="contactPhone" type="tel">
+                            <label for="managedChargerType">Charger type</label>
+                            <select id="managedChargerType" name="chargerType" required>
+                                <option>Fast Charging</option>
+                                <option>Normal Charging</option>
+                            </select>
+                            <label for="managedPrice">Price per kWh (₹)</label>
+                            <input id="managedPrice" name="pricePerKwh" type="number" min="0" step="0.01" required>
+                            <label for="managedHours">Opening hours</label>
+                            <input id="managedHours" name="openingHours" type="text" required>
+                            <label for="managedAvailability">Available chargers</label>
+                            <input id="managedAvailability" name="availableChargers" type="number" min="0" step="1" required>
+                            <button class="button" id="saveStationDetails" type="submit">Save station information</button>
+                        </form>
+                        <p class="portal-form-message" id="stationDetailsMessage" role="status" hidden></p>
+                    </section>
+                    <section class="panel station-bookings-panel">
+                        <div class="station-bookings-heading">
+                            <div><h3>Bookings for your station</h3><p id="stationBookingCount">Loading bookings…</p></div>
+                        </div>
+                        <div class="table-wrap">
+                            <table class="booking-table station-bookings-table">
+                                <thead><tr><th>Customer</th><th>Email</th><th>Phone</th><th>Date</th><th>Time slot</th><th>Vehicle</th><th>Status</th></tr></thead>
+                                <tbody id="stationBookingRows"><tr><td colspan="7">Loading bookings…</td></tr></tbody>
+                            </table>
+                        </div>
+                    </section>
+                </div>
+            </section>
+        </section>
+    </main>
+    <footer class="site-footer"><div class="page-width footer-inner"><strong>EV Saathi | Station partners</strong><p>Customer details are only shared with the approved station operator.</p></div></footer>
+    <script src="api.js" defer></script>
+    <script src="station-portal.js" defer></script>
+</body>
+</html>

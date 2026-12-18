@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#e6f4ec">
+    <meta name="description" content="Choose your charging amount or energy, find an EV Saathi station, and review the estimate before charging.">
+    <title>Plan a Charge | EV Saathi</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="app.css">
+    <link rel="stylesheet" href="charge.css">
+</head>
+<body class="charge-page">
+    <header class="site-header">
+        <div class="nav-shell">
+            <a class="brand" href="index.html">
+                <span class="brand-bolt" aria-hidden="true">⚡</span>
+                <span class="brand-copy"><strong>EV Saathi</strong><small>Charge • Travel • Go Green</small></span>
+            </a>
+            <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="index.html"><span aria-hidden="true">⌂</span> Home</a>
+                <a class="active" href="charge.html"><span aria-hidden="true">ϟ</span> Plan a Charge</a>
+                <a href="stations.html"><span aria-hidden="true">⌖</span> Find Stations</a>
+                <a href="wallet.html"><span aria-hidden="true">▤</span> Wallet</a>
+                <a href="bookings.html"><span aria-hidden="true">▦</span> My Bookings</a>
+            </nav>
+            <div class="nav-actions" id="authActions"></div>
+        </div>
+    </header>
+
+    <main>
+        <section class="charge-hero">
+            <div class="page-width charge-hero-inner">
+                <div class="charge-hero-copy">
+                    <span class="charge-kicker"><span aria-hidden="true">⚡</span> Charge · Travel · Go Green</span>
+                    <h1>Plan Your <span>EV Charge</span></h1>
+                    <p>Select charging units or an amount and find nearby stations.</p>
+                    <div class="charge-hero-benefits">
+                        <span><b aria-hidden="true">↗</b> Go Green · Save Energy</span>
+                        <span><b aria-hidden="true">ϟ</b> Charge Smart</span>
+                        <span><b aria-hidden="true">✓</b> Travel with EV Saathi</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="page-width charge-content">
+            <ol class="charge-stepper" id="chargeStepper" aria-label="Charging plan steps">
+                <li class="active" aria-current="step"><span>01</span><div><strong>Choose Energy</strong></div></li>
+                <li><span>02</span><div><strong>Select Station</strong></div></li>
+                <li><span>03</span><div><strong>Pay &amp; Confirm</strong></div></li>
+                <li class="locked"><span>04</span><div><strong>Verify Station</strong></div></li>
+                <li class="locked"><span>05</span><div><strong>OTP Verification</strong></div></li>
+                <li class="locked"><span>06</span><div><strong>Start Charging</strong></div></li>
+            </ol>
+
+            <div class="charge-dashboard-grid">
+                <aside class="panel charge-plan-panel" aria-labelledby="energyTitle">
+                    <div class="charge-plan-heading">
+                        <span class="charge-plan-bolt" aria-hidden="true">ϟ</span>
+                        <div>
+                            <span class="charge-section-kicker">Step 1 · Choose your plan</span>
+                            <h2 id="energyTitle">Choose Charging Amount</h2>
+                        </div>
+                    </div>
+
+                    <div class="charge-mode-toggle" role="group" aria-label="Choose target type">
+                        <button class="charge-mode active" type="button" data-mode="units" aria-pressed="true"><strong>Select Units</strong></button>
+                        <button class="charge-mode" type="button" data-mode="amount" aria-pressed="false"><strong>Select Amount</strong></button>
+                    </div>
+
+                    <div class="charge-energy-options" id="chargeEnergyOptions" role="group" aria-label="Quick energy targets">
+                        <button class="charge-option" type="button" data-value="5"><span>5 kWh</span><small>Choose station</small></button>
+                        <button class="charge-option" type="button" data-value="10"><span>10 kWh</span><small>Choose station</small></button>
+                        <button class="charge-option" type="button" data-value="15"><span>15 kWh</span><small>Choose station</small></button>
+                        <button class="charge-option" type="button" data-value="20"><span>20 kWh</span><small>Choose station</small></button>
+                    </div>
+
+                    <div class="charge-custom-row">
+                        <label for="chargeTargetInput" id="chargeTargetLabel">Custom Units (kWh)</label>
+                        <div class="charge-input-wrap">
+                            <span id="chargeInputPrefix" aria-hidden="true">kWh</span>
+                            <input id="chargeTargetInput" type="number" min="0.1" max="1000" step="0.1" inputmode="decimal" placeholder="Enter custom units" aria-describedby="chargeTargetHelp">
+                        </div>
+                        <p id="chargeTargetHelp">Choose a station to calculate your charging price.</p>
+                    </div>
+
+                    <p class="charge-inline-message" id="chargeSelectionMessage" role="status" aria-live="polite"></p>
+
+                    <div class="charge-plan-summary" aria-label="Charging estimate">
+                        <div class="charge-summary-item">
+                            <span class="charge-summary-icon" aria-hidden="true">ϟ</span>
+                            <div><span>Charging Rate</span><strong id="planRate">Select a station</strong></div>
+                        </div>
+                        <div class="charge-summary-divider" aria-hidden="true"></div>
+                        <div class="charge-summary-item">
+                            <span class="charge-summary-icon" aria-hidden="true">▦</span>
+                            <div><span>Selected Units</span><strong id="planUnits">—</strong></div>
+                        </div>
+                        <div class="charge-summary-divider" aria-hidden="true"></div>
+                        <div class="charge-summary-item charge-total">
+                            <span class="charge-summary-icon" aria-hidden="true">₹</span>
+                            <div><span>Total Amount</span><strong id="planCost">—</strong></div>
+                        </div>
+                    </div>
+
+                    <div class="charge-balance-strip">
+                        <span class="charge-summary-icon" aria-hidden="true">▣</span>
+                        <div><span>Available Balance</span><strong id="chargeWalletBalance">Sign in to view</strong></div>
+                        <a href="wallet.html" aria-label="Add money to wallet">＋ Add Money</a>
+                    </div>
+                    <p class="charge-wallet-hint" id="chargeWalletHint">Your wallet is checked before you continue.</p>
+
+                    <div class="charge-review-summary" id="chargeReviewDetails" hidden>
+                        <span class="charge-section-kicker">Review your plan</span>
+                        <dl>
+                            <div><dt>Station</dt><dd id="reviewStationName">—</dd></div>
+                            <div><dt>Station ID</dt><dd id="reviewStationId">—</dd></div>
+                            <div><dt>Charging rate</dt><dd id="reviewRate">—</dd></div>
+                            <div><dt>Energy target</dt><dd id="reviewUnits">—</dd></div>
+                            <div><dt>Estimated cost</dt><dd id="reviewCost">—</dd></div>
+                            <div><dt>Wallet balance</dt><dd id="reviewBalance">—</dd></div>
+                        </dl>
+                    </div>
+                    <div class="charge-review-empty" id="chargeReviewEmpty" hidden></div>
+                    <p class="charge-wallet-warning" id="chargeWalletWarning" role="status" hidden></p>
+                    <button class="button charge-review-button" id="reviewChargeButton" type="button" disabled>Choose energy and station</button>
+                    <p class="charge-no-debit-note">Estimate only · No booking or wallet deduction is made here.</p>
+                </aside>
+
+                <section class="charge-network-panel" aria-labelledby="stationPickerTitle">
+                    <div class="panel charge-map-panel">
+                        <div class="charge-map-toolbar">
+                            <div class="charge-map-title">
+                                <span class="charge-map-title-icon" aria-hidden="true">⌖</span>
+                                <div><strong id="stationPickerTitle">Find Nearby Charging Stations</strong><span id="chargeMapStatus" role="status" aria-live="polite">Loading station locations…</span></div>
+                            </div>
+                            <div class="charge-map-actions" role="group" aria-label="Map controls">
+                                <button class="charge-map-layer active" type="button" data-layer="street" aria-pressed="true">Street</button>
+                                <button class="charge-map-layer" type="button" data-layer="satellite" aria-pressed="false">Satellite</button>
+                                <button id="chargeLocationButton" type="button" class="charge-location-button"><span aria-hidden="true">◎</span> Use My Location</button>
+                                <button class="charge-map-fullscreen" id="chargeMapFullscreen" type="button" aria-label="Open map fullscreen" title="Open map fullscreen">⛶</button>
+                            </div>
+                        </div>
+                        <div class="charge-route-preview" id="chargeRoutePreview" hidden>
+                            <span class="charge-route-icon" aria-hidden="true">↗</span>
+                            <div class="charge-route-copy">
+                                <strong id="chargeRouteInstruction">Finding your route…</strong>
+                                <span id="chargeRouteDetails"></span>
+                                <small>Your location is shared with the public OSRM routing service only when you request a route.</small>
+                            </div>
+                            <button type="button" id="startChargeRoute" class="charge-start-route">Start route</button>
+                            <button type="button" id="clearChargeRoute" aria-label="Close route preview">×</button>
+                        </div>
+                        <div class="charge-map-stage">
+                            <div id="chargeMap" class="charge-map" role="application" aria-label="Map of EV charging stations"></div>
+                            <p class="charge-map-message" id="chargeMapMessage" role="status" hidden></p>
+                            <div class="charge-map-legend"><span></span> EV charging station <i></i> Your location</div>
+                        </div>
+                        <div class="charge-map-footer"><span>Map © OpenStreetMap · Satellite © Esri</span></div>
+                    </div>
+
+                    <section class="panel charge-station-list-panel" aria-label="Charging station results">
+                        <form class="charge-search" id="chargeSearchForm">
+                            <label class="sr-only" for="chargeCity">Search stations by city</label>
+                            <input id="chargeCity" type="search" value="Pune" placeholder="Search by city">
+                            <button class="button" type="submit">Search</button>
+                        </form>
+                        <div class="charge-list-tools">
+                            <strong>Nearby Stations</strong>
+                            <span id="chargeStationCount" aria-live="polite">Loading stations…</span>
+                        </div>
+                        <div class="charge-station-results" id="chargeStationResults" aria-live="polite">
+                            <p class="loading-message">Loading station data…</p>
+                        </div>
+                        <p class="charge-error" id="chargeStationError" role="alert" hidden></p>
+                    </section>
+                </section>
+            </div>
+
+            <section class="panel charge-verification-panel" id="chargeVerificationPanel" aria-labelledby="chargeVerificationTitle">
+                <div class="charge-verification-heading">
+                    <span class="charge-verification-icon" aria-hidden="true">⌖</span>
+                    <div>
+                        <span class="charge-section-kicker">Final station check</span>
+                        <h2 id="chargeVerificationTitle">Verify Your Charging Station</h2>
+                        <p>Use only with a wallet-paid, confirmed booking.</p>
+                    </div>
+                </div>
+
+                <div class="charge-verification-grid">
+                    <div class="charge-verification-qr">
+                        <h3>Scan Station QR Code</h3>
+                        <div class="charge-qr-box" id="chargeQrBox" hidden></div>
+                        <button class="button charge-qr-button" id="chargeQrButton" type="button"><span aria-hidden="true">▣</span> Scan Station QR</button>
+                        <p>Camera access is optional. If unavailable, enter the Station ID manually.</p>
+                    </div>
+
+                    <div class="charge-verification-id">
+                        <h3>Enter Station ID</h3>
+                        <label for="chargeBookingId">Confirmed Booking ID</label>
+                        <input id="chargeBookingId" type="number" min="1" inputmode="numeric" placeholder="Enter booking ID">
+                        <label for="chargeStationCode">Station ID</label>
+                        <input id="chargeStationCode" type="text" maxlength="40" placeholder="EV-PUNE-001">
+                        <button class="button charge-verification-button" id="chargeVerifyButton" type="button">Verify Station</button>
+                    </div>
+
+                    <div class="charge-verification-otp" id="chargeOtpCard" hidden>
+                        <h3>Station OTP</h3>
+                        <span class="charge-verified-badge">✓ STATION VERIFIED</span>
+                        <strong class="charge-verified-station" id="chargeVerifiedStation">Station</strong>
+                        <span class="charge-verified-code" id="chargeVerifiedCode">Station ID</span>
+                        <div class="charge-otp-label">Your Charging OTP</div>
+                        <div class="charge-otp-value" id="chargeOtpValue">------</div>
+                        <p id="chargeOtpInstruction">Enter this OTP on the charging station keypad or display to authorize charging.</p>
+                        <div class="charge-otp-expiry">
+                            <span id="chargeOtpCountdown">Expires in 2:00</span>
+                            <button type="button" id="chargeOtpResend" disabled>Resend in 60s</button>
+                        </div>
+                        <label for="chargeStationOtpInput">Validate OTP at Station</label>
+                        <div class="charge-otp-input-row">
+                            <input id="chargeStationOtpInput" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="6-digit OTP">
+                            <button class="button" id="chargeOtpVerifyButton" type="button">Authorize</button>
+                        </div>
+                    </div>
+                </div>
+                <p class="charge-verification-message" id="chargeVerificationMessage" role="status" aria-live="polite"></p>
+            </section>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="page-width footer-inner">
+            <strong>EV Saathi | Charge • Travel • Go Green</strong>
+            <p>Plan your stop with real station information. Charging starts only after station verification is implemented.</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+    <script src="api.js" defer></script>
+    <script src="app.js" defer></script>
+    <script src="charge.js" defer></script>
+</body>
+</html>

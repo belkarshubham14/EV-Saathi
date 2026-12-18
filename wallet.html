@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#e6f4ec">
+    <title>EV Saathi Wallet</title>
+    <link rel="stylesheet" href="app.css">
+    <link rel="stylesheet" href="wallet.css">
+</head>
+<body class="wallet-page">
+    <header class="site-header">
+        <div class="nav-shell">
+            <a class="brand" href="index.html">
+                <span class="brand-bolt" aria-hidden="true">⚡</span>
+                <span class="brand-copy"><strong>EV Saathi</strong><small>Power Your Journey</small></span>
+            </a>
+            <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="index.html"><span aria-hidden="true">⌂</span> Home</a>
+                <a href="stations.html"><span aria-hidden="true">⌖</span> Find Stations</a>
+                <a href="bookings.html"><span aria-hidden="true">▦</span> My Bookings</a>
+                <a class="active" href="wallet.html"><span aria-hidden="true">◉</span> Wallet</a>
+                <a href="mechanics.html"><span aria-hidden="true">⌁</span> Mechanics</a>
+                <a href="contact.html"><span aria-hidden="true">✉</span> Contact</a>
+            </nav>
+            <div class="nav-actions" id="authActions"></div>
+        </div>
+    </header>
+
+    <main>
+        <section class="bookings-hero wallet-hero">
+            <div class="page-width bookings-hero-inner">
+                <div>
+                    <div class="eyebrow">Your EV Saathi account</div>
+                    <h1>EV Saathi Wallet</h1>
+                    <p>One place for your charging funds and wallet activity.</p>
+                </div>
+                <button class="button wallet-hero-add" id="openAddMoney" type="button">＋ Add money</button>
+            </div>
+        </section>
+
+        <section class="page-width wallet-content">
+            <div class="wallet-message" id="walletMessage" role="status" aria-live="polite" hidden></div>
+            <div class="wallet-login panel" id="walletLogin" hidden>
+                <h2>Sign in to view your wallet</h2>
+                <p>Your wallet and transaction history are private to your EV Saathi account.</p>
+                <a class="button" href="login.html?redirect=wallet.html">Log in</a>
+                <a class="wallet-signup-link" href="signup.html">Create an account</a>
+            </div>
+
+            <div id="walletDashboard" hidden>
+                <section class="wallet-overview" aria-label="Wallet balance and totals">
+                    <article class="wallet-balance-card">
+                        <div class="wallet-balance-top">
+                            <span class="wallet-card-label">Available balance</span>
+                            <span class="wallet-card-mark" aria-hidden="true">⚡</span>
+                        </div>
+                        <strong id="walletBalance">₹0.00</strong>
+                        <div class="wallet-card-bottom">
+                            <span>EV Saathi Wallet</span>
+                            <button class="wallet-card-add" id="openAddMoneyCard" type="button">Add money <span aria-hidden="true">→</span></button>
+                        </div>
+                    </article>
+                    <article class="wallet-stat panel">
+                        <span class="wallet-stat-icon added-icon" aria-hidden="true">↓</span>
+                        <div><p>Total money added</p><strong id="walletTotalAdded">₹0.00</strong></div>
+                    </article>
+                    <article class="wallet-stat panel">
+                        <span class="wallet-stat-icon spent-icon" aria-hidden="true">↑</span>
+                        <div><p>Total money spent</p><strong id="walletTotalSpent">₹0.00</strong></div>
+                    </article>
+                </section>
+
+                <section class="wallet-main-grid">
+                    <section class="panel wallet-action-panel" id="addMoneyPanel">
+                        <div class="wallet-section-heading">
+                            <div><span class="wallet-section-kicker">Top up your balance</span><h2>Add money</h2></div>
+                            <span class="wallet-heading-icon" aria-hidden="true">＋</span>
+                        </div>
+                        <p class="wallet-muted">Choose an amount or enter a custom amount.</p>
+                        <form id="addMoneyForm">
+                            <div class="wallet-amount-options" role="group" aria-label="Choose an amount">
+                                <button type="button" class="amount-option" data-amount="100">₹100</button>
+                                <button type="button" class="amount-option" data-amount="200">₹200</button>
+                                <button type="button" class="amount-option" data-amount="500">₹500</button>
+                                <button type="button" class="amount-option" data-amount="1000">₹1,000</button>
+                            </div>
+                            <label for="addMoneyAmount">Custom amount (₹)</label>
+                            <input id="addMoneyAmount" name="amount" type="number" min="0.01" max="100000" step="0.01" placeholder="Enter amount" required>
+                            <label for="demoPaymentMethod">Payment method</label>
+                            <select id="demoPaymentMethod" name="paymentMethod" required>
+                                <option value="DEMO_UPI">UPI (Demo)</option>
+                                <option value="DEMO_CARD">Card (Demo)</option>
+                            </select>
+                            <label class="wallet-checkbox"><input id="simulatePaymentFailure" type="checkbox"> Simulate a declined payment (demo)</label>
+                            <div class="demo-payment-note"><strong>Demo payment only</strong><span>No real money is charged. A successful demo result is verified and recorded by this backend before the wallet is credited.</span></div>
+                            <button class="button wallet-submit-button" id="addMoneySubmit" type="submit">Confirm demo payment</button>
+                        </form>
+                    </section>
+
+                    <section class="panel wallet-action-panel wallet-charge-panel">
+                        <div class="wallet-section-heading">
+                            <div><span class="wallet-section-kicker">Choose before you charge</span><h2>Plan a charge</h2></div>
+                            <span class="wallet-heading-icon charge-heading-icon" aria-hidden="true">ϟ</span>
+                        </div>
+                        <p class="wallet-muted">Choose kWh or a rupee limit, then select a nearby station and check its live rate against your balance.</p>
+                        <ul class="wallet-charge-steps">
+                            <li>Pick your energy target or spending limit.</li>
+                            <li>Choose a station from the live map and review the estimate.</li>
+                            <li>Station QR / ID and OTP verification will be required before charging.</li>
+                        </ul>
+                        <a class="button button-outline wallet-submit-button wallet-plan-link" href="charge.html">Plan a charge <span aria-hidden="true">→</span></a>
+                        <p class="wallet-plan-note">Planning does not reserve funds or deduct money.</p>
+                    </section>
+                </section>
+
+                <section class="panel wallet-transactions-panel">
+                    <div class="wallet-transactions-heading">
+                        <div><span class="wallet-section-kicker">Your wallet activity</span><h2>Recent transactions</h2><p>Money added, charging payments, and refunds.</p></div>
+                        <div class="wallet-filters">
+                            <label for="transactionTypeFilter">Type</label>
+                            <select id="transactionTypeFilter">
+                                <option value="ALL">All transactions</option>
+                                <option value="MONEY_ADDED">Money added</option>
+                                <option value="CHARGING_PAYMENT">Charging payment</option>
+                                <option value="REFUND">Refund</option>
+                            </select>
+                            <label for="transactionStatusFilter">Status</label>
+                            <select id="transactionStatusFilter">
+                                <option value="ALL">All statuses</option>
+                                <option value="SUCCESS">Successful</option>
+                                <option value="FAILED">Failed</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="booking-table wallet-transactions-table">
+                            <thead><tr><th>Transaction ID</th><th>Date &amp; time</th><th>Type</th><th>Amount</th><th>Payment status</th></tr></thead>
+                            <tbody id="walletTransactionRows"><tr><td colspan="5">Loading transactions…</td></tr></tbody>
+                        </table>
+                    </div>
+                    <p class="wallet-empty-note" id="walletTransactionCount">—</p>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="page-width footer-inner">
+            <strong>EV Saathi Wallet</strong>
+            <p>Demo payments do not charge real money. Real payment processing requires a configured payment provider.</p>
+        </div>
+    </footer>
+    <script src="api.js" defer></script>
+    <script src="app.js" defer></script>
+    <script src="wallet.js" defer></script>
+</body>
+</html>
